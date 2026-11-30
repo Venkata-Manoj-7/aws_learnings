@@ -28,7 +28,7 @@ resource "aws_iam_role_policy" "invoke_price_lambda" {
     Version = "2012-10-17"
     Statement = [
       {
-        Effect   = "Allow"                        
+        Effect   = "Allow"
         Action   = "lambda:InvokeFunction"
         Resource = aws_lambda_function.price_calc.arn
       }
@@ -56,4 +56,13 @@ resource "aws_iam_role_policy" "orders_dynamodb_access" {
       }
     ]
   })
+}
+
+
+resource "aws_lambda_permission" "allow_rest_api_invoke_order_lambda" {
+  statement_id  = "AllowExecutionFromOrderRestAPIGateway"
+  action        = "lambda:InvokeFunction"
+  function_name = aws_lambda_function.order_api.function_name
+  principal     = "apigateway.amazonaws.com"
+  source_arn    = "${aws_api_gateway_rest_api.order_rest_api.execution_arn}/*/*"
 }

@@ -1,7 +1,7 @@
 data "archive_file" "price_lambda_zip" {
   type        = "zip"
-  source_dir = "${path.module}/../price-calculation-lambda"
- output_path = "${path.module}/.terraform/price_lambda.zip"
+  source_dir  = "${path.module}/../price-calculation-lambda"
+  output_path = "${path.module}/.terraform/price_lambda.zip"
   excludes    = ["terraform", "terraform/**", "*.zip", ".git", ".git/**"]
 }
 
