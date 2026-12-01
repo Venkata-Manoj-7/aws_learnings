@@ -7,6 +7,8 @@ const {
 
 const dynamoDB = require("../config/dynamodb");
 
+const TABLE_NAME =  "OrdersTf";
+
 function formatOrder(item) {
     if (!item) {
         return null;
@@ -23,9 +25,8 @@ function formatOrder(item) {
 
 // CREATE ORDER
 async function createOrder(order) {
-
     const command = new PutItemCommand({
-        TableName: "Orders",
+        TableName: TABLE_NAME,
         ConditionExpression: "attribute_not_exists(orderId)",
         Item: {
             orderId: { N: String(order.orderId) },
@@ -41,9 +42,8 @@ async function createOrder(order) {
 
 // READ ORDER
 async function getOrder(orderId) {
-
     const command = new GetItemCommand({
-        TableName: "Orders",
+        TableName: TABLE_NAME,
         Key: {
             orderId: { N: String(orderId) }
         }
@@ -56,9 +56,8 @@ async function getOrder(orderId) {
 
 // UPDATE ORDER
 async function updateOrder(orderId, order) {
-
     const command = new UpdateItemCommand({
-        TableName: "Orders",
+        TableName: TABLE_NAME,
         Key: {
             orderId: { N: String(orderId) }
         },
@@ -81,9 +80,8 @@ async function updateOrder(orderId, order) {
 
 // DELETE ORDER
 async function deleteOrder(orderId) {
-
     const command = new DeleteItemCommand({
-        TableName: "Orders",
+        TableName: TABLE_NAME,
         Key: {
             orderId: { N: String(orderId) }
         },
