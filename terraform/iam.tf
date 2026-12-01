@@ -37,3 +37,23 @@ resource "aws_iam_role_policy" "invoke_price_lambda" {
 }
 
 
+resource "aws_iam_role_policy" "orders_dynamodb_access" {
+  name = "order-dynamodb-access"
+  role = aws_iam_role.lambda_exec_role.id
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Effect = "Allow"
+        Action = [
+          "dynamodb:PutItem",
+          "dynamodb:GetItem",
+          "dynamodb:UpdateItem",
+          "dynamodb:DeleteItem"
+        ]
+        Resource = aws_dynamodb_table.orders.arn
+      }
+    ]
+  })
+}
