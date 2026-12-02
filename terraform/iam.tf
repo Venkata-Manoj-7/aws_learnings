@@ -63,6 +63,7 @@ resource "aws_lambda_permission" "allow_rest_api_invoke_order_lambda" {
   statement_id  = "AllowExecutionFromOrderRestAPIGateway"
   action        = "lambda:InvokeFunction"
   function_name = aws_lambda_function.order_api.function_name
+  qualifier      = aws_lambda_alias.dev.name
   principal     = "apigateway.amazonaws.com"
   source_arn    = "${aws_api_gateway_rest_api.order_rest_api.execution_arn}/*/*"
 }
