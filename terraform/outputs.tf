@@ -15,3 +15,14 @@ output "price_lambda_name" {
 output "price_lambda_arn" {
   value = aws_lambda_function.price_calc.arn
 }
+
+output "order_lamdha_version"{
+  description="Publish version of order pai lambdha"
+  value=aws_lambda_function.order_api.version
+
+}
+output "order_lamdha_qualified_arn"{
+  description ="Qualified arn of the published OrderapiLamdha Version"
+  value=aws_lambda_function.order_api.qualified_arn
+}
+
