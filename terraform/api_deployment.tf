@@ -3,6 +3,10 @@ resource "aws_api_gateway_deployment" "order_api_deployment" {
 
   triggers = {
     redeployment = sha1(jsonencode([
+      aws_api_gateway_integration.post_orders_lambda.uri,
+      aws_api_gateway_integration.get_order_by_id_lambda.uri,
+      aws_api_gateway_integration.put_order_by_id_lambda.uri,
+      aws_api_gateway_integration.delete_order_by_id_lambda.uri,
       aws_api_gateway_resource.orders.id,
       aws_api_gateway_resource.order_by_id.id,
       aws_api_gateway_method.post_orders.id,

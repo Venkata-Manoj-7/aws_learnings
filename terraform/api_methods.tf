@@ -12,7 +12,7 @@ resource "aws_api_gateway_integration" "post_orders_lambda" {
   http_method             = aws_api_gateway_method.post_orders.http_method
   integration_http_method = "POST"
   type                    = "AWS_PROXY"
-  uri                     = aws_lambda_function.order_api.invoke_arn
+  uri                     = aws_lambda_alias.dev.invoke_arn
 }
 
 # GET /ordersTf/{orderIdTf}
@@ -29,7 +29,7 @@ resource "aws_api_gateway_integration" "get_order_by_id_lambda" {
   http_method             = aws_api_gateway_method.get_order_by_id.http_method
   integration_http_method = "POST"
   type                    = "AWS_PROXY"
-  uri                     = aws_lambda_function.order_api.invoke_arn
+  uri                     = aws_lambda_alias.dev.invoke_arn
 }
 
 # PUT /ordersTf/{orderIdTf}
@@ -46,7 +46,7 @@ resource "aws_api_gateway_integration" "put_order_by_id_lambda" {
   http_method             = aws_api_gateway_method.put_order_by_id.http_method
   integration_http_method = "POST"
   type                    = "AWS_PROXY"
-  uri                     = aws_lambda_function.order_api.invoke_arn
+  uri                     = aws_lambda_alias.dev.invoke_arn
 }
 
 # DELETE /ordersTf/{orderIdTf}
@@ -63,5 +63,5 @@ resource "aws_api_gateway_integration" "delete_order_by_id_lambda" {
   http_method             = aws_api_gateway_method.delete_order_by_id.http_method
   integration_http_method = "POST"
   type                    = "AWS_PROXY"
-  uri                     = aws_lambda_function.order_api.invoke_arn
+  uri                     = aws_lambda_alias.dev.invoke_arn
 }
