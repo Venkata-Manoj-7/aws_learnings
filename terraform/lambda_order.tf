@@ -22,6 +22,7 @@ resource "aws_lambda_function" "order_api" {
   runtime          = "nodejs24.x"
   filename         = data.archive_file.order_lambda_zip.output_path
   source_code_hash = data.archive_file.order_lambda_zip.output_base64sha256
+  publish          =true
   timeout          = 10
 
   environment {
@@ -31,3 +32,4 @@ resource "aws_lambda_function" "order_api" {
     }
   }
 }
+
