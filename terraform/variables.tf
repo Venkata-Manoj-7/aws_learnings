@@ -10,6 +10,12 @@ variable "order_lambda_name" {
   default     = "OrderApiLambda"
 }
 
+variable "terraform_lambda_name" {
+  description = "Name of Lambda 3 (OrderApiLambda)"
+  type        = string
+  default     = "terraformlamdha"
+}
+
 variable "orders_table_name" {
   description = "DynamoDB table name passed to Lambda 1 environment"
   type        = string
