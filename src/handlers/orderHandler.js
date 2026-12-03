@@ -8,7 +8,8 @@ const lambdaClient = new LambdaClient({
 });
 async function calculatePrice(product, quantity) {
         const command = new InvokeCommand({
-        FunctionName: "arn:aws:lambda:eu-north-1:547621305273:function:PriceCalculationLambda",
+       // FunctionName: "arn:aws:lambda:eu-north-1:547621305273:function:PriceCalculationLambda",
+       FunctionName: process.env.PRICE_LAMBDA_NAME || "PriceCalculationLambdatf",
         InvocationType: "RequestResponse",
 
         Payload: Buffer.from(JSON.stringify({
