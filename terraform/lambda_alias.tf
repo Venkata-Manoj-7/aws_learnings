@@ -3,7 +3,7 @@ resource "aws_lambda_alias" "dev" {
   name             = "dev"
   description      = "Development alias for OrderApiLambda"
   function_name    = aws_lambda_function.order_api.function_name
-  function_version = aws_lambda_function.order_api.version
+  function_version = "1"
 }
 
 resource "aws_lambda_alias" "production" {
