@@ -1,18 +1,8 @@
 data "archive_file" "order_lambda_zip" {
   type        = "zip"
   source_dir  = "${path.module}/.."
-  output_path = "${path.module}/order_lambda.zip"
-
-  excludes = [
-    ".git",
-    ".gitignore",
-    "terraform",
-    "tests",
-    "__tests__",
-    "*.test.js",
-    "*.md",
-    "price-calculation-lambda"
-  ]
+  excludes    = local.order_lambda_excludes
+ 
 }
 
 resource "aws_lambda_function" "order_api" {
