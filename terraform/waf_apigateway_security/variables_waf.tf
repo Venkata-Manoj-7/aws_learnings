@@ -15,3 +15,9 @@ variable "api_gateway_stage" {
   type        = string
   default     = "dev"
 }
+
+variable "api_gateway_id" {
+  description = "Existing API Gateway REST API ID"
+  type        = string
+  default     = "j4ye7zshe2"
+}
