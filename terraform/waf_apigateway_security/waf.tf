@@ -73,3 +73,8 @@ resource "aws_wafv2_ip_set" "blocked_ips" {
     ManagedBy = "Terraform"
   }
 }
+
+resource "aws_wafv2_web_acl_association" "order_api_association" {
+  resource_arn = local.api_gateway_stage_arn
+  web_acl_arn  = aws_wafv2_web_acl.order_api_waf.arn
+}
