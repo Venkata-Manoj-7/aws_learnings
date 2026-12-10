@@ -1,4 +1,4 @@
-  name        = "OrderApiTf"
+  name        = "OrderApiTf"{
   description = "REST API for Order Management in ${var.aws_region}"
 }
 
