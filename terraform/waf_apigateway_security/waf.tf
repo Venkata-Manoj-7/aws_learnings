@@ -24,6 +24,28 @@ resource "aws_wafv2_web_acl" "order_api_waf" {
       sampled_requests_enabled   = true
     }
   }
+
+  # Rule 2: Custom IP checking rule
+  rule {
+    name     = "BlockSpecificIP"
+    priority = 2
+
+    action {
+      count {}
+    }
+
+    statement {
+      ip_set_reference_statement {
+        arn = aws_wafv2_ip_set.blocked_ips.arn
+      }
+    }
+
+    visibility_config {
+      cloudwatch_metrics_enabled = true
+      metric_name                = "block-specific-ip"
+      sampled_requests_enabled   = true
+    }
+  }
   visibility_config {
     cloudwatch_metrics_enabled = true
     metric_name                = "order-api-waf-metrics"
@@ -35,3 +57,19 @@ resource "aws_wafv2_web_acl" "order_api_waf" {
   }
 }
 
+# IP Set: List of IP addresses to check
+resource "aws_wafv2_ip_set" "blocked_ips" {
+  name               = "order-api-blocked-ips"
+  description        = "IP addresses to check for Order API"
+  scope              = "REGIONAL"
+  ip_address_version = "IPV4"
+
+  addresses = [
+    "203.0.113.10/32"
+  ]
+
+  tags = {
+    Project   = "OrderApiWaf"
+    ManagedBy = "Terraform"
+  }
+}
