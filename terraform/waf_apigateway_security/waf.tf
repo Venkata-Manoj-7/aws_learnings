@@ -10,7 +10,7 @@ resource "aws_wafv2_web_acl" "order_api_waf" {
     name     = "AWSManagedRulesCommonRuleSet"
     priority = 1
     override_action {
-      count {}
+      none {}
     }
     statement {
       managed_rule_group_statement {
