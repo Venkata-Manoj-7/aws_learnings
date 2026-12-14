@@ -5,8 +5,6 @@
   "description": "AWS Lambda REST API for order management using DynamoDB",
   "main": "index.js",
   "scripts": {},
-  "dependencies": {
-    "@aws-sdk/client-dynamodb": "^3.1169.0"
-  },
+  "dependencies": {},
   "type": "commonjs"
 }
