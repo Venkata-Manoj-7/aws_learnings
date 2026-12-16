@@ -147,3 +147,10 @@ vite.config.ts.timestamp-*
 
 # Turbo Repo
 .turbo
+
+# Terraform & build zips
+.terraform/
+*.zip
+terraform.tfstate
+terraform.tfstate.*
+*.tfstate.backup
