@@ -1,0 +1,9 @@
+
+{
+  "name": "aws-lamda-order",
+  "version": "1.0.0",
+  "description": "AWS Lambda REST API for order management using DynamoDB",
+  "scripts": {},
+  "dependencies": {}
+  
+}
