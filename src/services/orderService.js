@@ -1,11 +1,11 @@
-const {
+import {
     PutItemCommand,
     GetItemCommand,
     UpdateItemCommand,
     DeleteItemCommand
-} = require("@aws-sdk/client-dynamodb");
+} from "@aws-sdk/client-dynamodb";
 
-const dynamoDB = require("../config/dynamodb");
+import dynamoDB from "../config/dynamodb.js";
 
 function formatOrder(item) {
     if (!item) {
@@ -20,11 +20,10 @@ function formatOrder(item) {
 }
 
 // CREATE ORDER
-async function createOrder(order) {
-
+export async function createOrder(order) {
     const command = new PutItemCommand({
         TableName: "Orders",
-         ConditionExpression: "attribute_not_exists(orderId)",
+        ConditionExpression: "attribute_not_exists(orderId)",
         Item: {
             orderId: { N: String(order.orderId) },
             product: { S: order.product.trim() },
@@ -36,8 +35,7 @@ async function createOrder(order) {
 }
 
 // READ ORDER
-async function getOrder(orderId) {
-
+export async function getOrder(orderId) {
     const command = new GetItemCommand({
         TableName: "Orders",
         Key: {
@@ -51,8 +49,7 @@ async function getOrder(orderId) {
 }
 
 // UPDATE ORDER
-async function updateOrder(orderId, order) {
-
+export async function updateOrder(orderId, order) {
     const command = new UpdateItemCommand({
         TableName: "Orders",
         Key: {
@@ -74,8 +71,7 @@ async function updateOrder(orderId, order) {
 }
 
 // DELETE ORDER
-async function deleteOrder(orderId) {
-
+export async function deleteOrder(orderId) {
     const command = new DeleteItemCommand({
         TableName: "Orders",
         Key: {
@@ -89,10 +85,3 @@ async function deleteOrder(orderId) {
 
     return formatOrder(result.Attributes);
 }
-
-module.exports = {
-    createOrder,
-    getOrder,
-    updateOrder,
-    deleteOrder
-};
