@@ -1,4 +1,4 @@
-resource "github_repository" "demo_repo" {
+resource "github_repository" "terraform_managed" {
   name        = var.repo_name
   description = var.repo_description
   visibility  = var.visibility

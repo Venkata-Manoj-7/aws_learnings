@@ -1,13 +1,13 @@
 variable "repo_name" {
   type        = string
   description = "Name of the GitHub repository"
-  default     = "terraform-managed-demo-repo"
+  default     = "terraform-managed-project"
 }
 
 variable "repo_description" {
   type        = string
   description = "Short description shown on the GitHub repo"
-  default     = "Provisioned and managed by Terraform"
+  default     = "Provisioned and managed by Terraform for repeatable, automated GitHub repository setup."
 }
 
 variable "visibility" {
