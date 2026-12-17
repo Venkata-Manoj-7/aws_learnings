@@ -1,4 +1,4 @@
-resource "local_file" "demo_file" {
+resource "local_file" "terraform_local" {
   filename = "${path.module}/${var.filename}"
   content  = var.file_content
 }
