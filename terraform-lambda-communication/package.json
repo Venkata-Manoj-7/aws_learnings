@@ -1,0 +1,10 @@
+{
+  "name": "terraform-lambda-communication",
+  "version": "1.0.0",
+  "description": "aws lambda communication using terraform",
+  "license": "ISC",
+  "author": "",
+  
+  "scripts": {}
+   
+}
