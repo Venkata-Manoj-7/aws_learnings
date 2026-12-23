@@ -13,7 +13,7 @@ function formatOrder(item) {
     }
 
     return {
-        orderId: Number(item.orderId.N),
+        orderId: item.orderId.N,
         product: item.product.S,
         quantity: Number(item.quantity.N)
     };
