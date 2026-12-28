@@ -50,3 +50,18 @@ Producer Lambda → Amazon SQS → Consumer Lambda
 - Consumer can process messages when available.
 - Event Source Mapping manages polling and Lambda invocation.
 - Successfully processed messages are deleted from SQS.
+## 5. Planned Implementation
+
+- Create an SQS queue using Terraform.
+- Implement Producer Lambda to send messages.
+- Implement Consumer Lambda to process messages.
+- Configure required IAM permissions.
+- Configure Event Source Mapping.
+- Deploy and test the complete communication flow.
+
+## 6. Technologies
+
+- AWS Lambda
+- Amazon SQS
+- Terraform
+- Node.js
