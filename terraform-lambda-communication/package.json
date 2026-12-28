@@ -4,7 +4,9 @@
   "description": "aws lambda communication using terraform",
   "license": "ISC",
   "author": "",
-  "scripts": {},
+ "scripts": {
+    "test": "node --test async/tests/*.test.mjs"
+  },
   "type": "module",
   "dependencies": {
     "@aws-sdk/client-lambda": "^3.1184.0",
