@@ -1,0 +1,9 @@
+{
+  "name": "sqs-producer",
+  "version": "1.0.0",
+  "description": "Producer Lambda for SQS communication",
+  "private": true,
+  "dependencies": {
+    "@aws-sdk/client-sqs": "^3.0.0"
+  }
+}
