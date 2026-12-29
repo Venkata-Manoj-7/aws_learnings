@@ -27,4 +27,22 @@ describe("Producer Lambda", () => {
     const sentBody = JSON.parse(calls[0].args[0].input.MessageBody);
     expect(sentBody).toMatchObject(event);
   });
+  test("should return 500 when SQS SendMessage fails", async () => {
+    const event = { orderId: "ORD102", product: "Keyboard", quantity: 2 };
+    sqsMock.on(SendMessageCommand).rejects(new Error("SQS throttling"));
+
+    const result = await handler(event);
+
+    expect(result.statusCode).toBe(500);
+    expect(JSON.parse(result.body).message).toMatch(/failed/i);
+  });
+
+  test("should return 400 when required order fields are missing", async () => {
+    const invalidEvent = { orderId: "ORD103" };
+
+    const result = await handler(invalidEvent);
+
+    expect(result.statusCode).toBe(400);
+    expect(sqsMock.commandCalls(SendMessageCommand)).toHaveLength(0);
+  });
 });
