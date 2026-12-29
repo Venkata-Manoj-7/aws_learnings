@@ -5,5 +5,12 @@
   "private": true,
   "dependencies": {
     "@aws-sdk/client-sqs": "^3.0.0"
+  },
+  "scripts":{
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js"
+  },
+  "devDependencies": {
+    "aws-sdk-client-mock": "^4.1.0",
+    "jest": "^30.5.2"
   }
 }
