@@ -22,3 +22,22 @@ output "sqs_dlq_arn" {
   description = "ARN of the Dead Letter Queue"
   value       = aws_sqs_queue.orders_dlq.arn
 }
+output "producer_role_name" {
+  description = "Producer Lambda IAM role name"
+  value       = aws_iam_role.producer_role.name
+}
+
+output "producer_role_arn" {
+  description = "Producer Lambda IAM role ARN"
+  value       = aws_iam_role.producer_role.arn
+}
+
+output "consumer_role_name" {
+  description = "Consumer Lambda IAM role name"
+  value       = aws_iam_role.consumer_role.name
+}
+
+output "consumer_role_arn" {
+  description = "Consumer Lambda IAM role ARN"
+  value       = aws_iam_role.consumer_role.arn
+}

@@ -41,3 +41,12 @@ variable "sqs_visibility_timeout_seconds" {
   type        = number
   default     = 60
 }
+variable "producer_role_name" {
+  description = "IAM role name for Producer Lambda"
+  type        = string
+}
+
+variable "consumer_role_name" {
+  description = "IAM role name for Consumer Lambda"
+  type        = string
+}
