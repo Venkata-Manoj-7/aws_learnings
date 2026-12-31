@@ -57,7 +57,7 @@ resource "aws_iam_role_policy" "consumer_sqs_policy" {
         Action = [
           "sqs:ReceiveMessage",
           "sqs:DeleteMessage",
-          "sqs:GetQueueAttributes"
+          "sqs:GetQueueAttributes",
           "sqs:ChangeMessageVisibility",
         ]
         Resource = aws_sqs_queue.orders_queue.arn
