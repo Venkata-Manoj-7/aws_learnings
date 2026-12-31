@@ -54,3 +54,19 @@ variable "lambda_artifacts_bucket_name" {
   description = "S3 bucket name for Lambda deployment packages"
   type        = string
 }
+
+variable "producer_function_name" {
+  description = "Name of Producer Lambda function"
+  type        = string
+}
+
+variable "consumer_function_name" {
+  description = "Name of Consumer Lambda function"
+  type        = string
+}
+
+variable "lambda_timeout" {
+  description = "Timeout for Lambda functions in seconds"
+  type        = number
+  default     = 10
+}

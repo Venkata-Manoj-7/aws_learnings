@@ -41,3 +41,23 @@ output "consumer_role_arn" {
   description = "Consumer Lambda IAM role ARN"
   value       = aws_iam_role.consumer_role.arn
 }
+
+output "producer_lambda_name" {
+  description = "Producer Lambda function name"
+  value       = aws_lambda_function.producer.function_name
+}
+
+output "producer_lambda_arn" {
+  description = "Producer Lambda function ARN"
+  value       = aws_lambda_function.producer.arn
+}
+
+output "consumer_lambda_name" {
+  description = "Consumer Lambda function name"
+  value       = aws_lambda_function.consumer.function_name
+}
+
+output "consumer_lambda_arn" {
+  description = "Consumer Lambda function ARN"
+  value       = aws_lambda_function.consumer.arn
+}
