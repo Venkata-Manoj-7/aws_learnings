@@ -50,3 +50,7 @@ variable "consumer_role_name" {
   description = "IAM role name for Consumer Lambda"
   type        = string
 }
+variable "lambda_artifacts_bucket_name" {
+  description = "S3 bucket name for Lambda deployment packages"
+  type        = string
+}
